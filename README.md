@@ -40,6 +40,11 @@ SafeSort is a Windows desktop application designed to help users scan, search, i
 
 ```text
 SafeSort/
+├── screenshots/
+│   ├── dashboard.png
+│   ├── organize-files.png
+│   ├── advanced-search.png
+│   └── history.png
 ├── main.cpp
 ├── mainwindow.cpp
 ├── mainwindow.h
@@ -53,6 +58,24 @@ SafeSort/
 ├── CMakeLists.txt
 └── README.md
 ```
+
+## Application Screenshots
+
+### Dashboard
+
+![SafeSort Dashboard](screenshots/dashboard.png)
+
+### Organize Files
+
+![SafeSort File Preview](screenshots/organize-files.png)
+
+### Advanced Search
+
+![SafeSort Advanced Search](screenshots/advanced-search.png)
+
+### Operation History
+
+![SafeSort History](screenshots/history.png)
 
 ## Project Status
 
