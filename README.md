@@ -34,7 +34,7 @@ SafeSort is a Windows desktop application designed to help users scan, search, i
 - Windows
 - Qt 6
 - CMake
-- MinGW 64-bit compiler (or another supported C++ compiler)
+- MinGW 64-bit compiler
 
 ## Project Structure
 
@@ -57,38 +57,3 @@ SafeSort/
 ├── scanner.h
 ├── CMakeLists.txt
 └── README.md
-```
-
-## Application Screenshots
-
-### Dashboard
-
-![SafeSort Dashboard](screenshots/dashboard.png)
-
-### Organize Files
-
-![SafeSort File Preview](screenshots/organize-files.png)
-
-### Advanced Search
-
-![SafeSort Advanced Search](screenshots/advanced-search.png)
-
-### Operation History
-
-![SafeSort History](screenshots/history.png)
-
-## Project Status
-
-Currently under development.
-
-## Future Improvements
-
-- Improved error handling and recovery
-- Better performance for large folders
-- More safety checks
-- Professional UI improvements
-- Windows installer
-
-## Developer
-
-Created as a C++ and Qt 6 desktop application project.
