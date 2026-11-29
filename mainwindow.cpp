@@ -155,11 +155,25 @@ MainWindow::MainWindow(QWidget *parent)
         "color: #4DA3FF; padding: 10px;"
         );
 
+
     const QString buttonStyle =
-        "QPushButton { background-color: #252E40; color: white;"
-        "border: none; padding: 13px; text-align: left;"
-        "border-radius: 6px; font-size: 14px; }"
-        "QPushButton:hover { background-color: #2878E8; }";
+        "QPushButton {"
+        " background-color: transparent;"
+        " color: #B8C4D8;"
+        " border: none;"
+        " border-left: 4px solid transparent;"
+        " padding: 13px 14px;"
+        " text-align: left;"
+        " border-radius: 7px;"
+        " font-size: 15px;"
+        " font-weight: 600;"
+        "}"
+        "QPushButton:hover {"
+        " background-color: #29364B;"
+        " color: white;"
+        " border-left: 4px solid #4DA3FF;"
+        "}";
+
 
     QPushButton *dashboardBtn = new QPushButton("Dashboard");
     QPushButton *organizeBtn = new QPushButton("Organize Files");
@@ -172,7 +186,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     for (QPushButton *btn : buttons) {
         btn->setStyleSheet(buttonStyle);
-        btn->setMinimumHeight(44);
+        btn->setMinimumHeight(48);
+        btn->setCursor(Qt::PointingHandCursor);
         sideLayout->addWidget(btn);
     }
 
@@ -197,16 +212,23 @@ MainWindow::MainWindow(QWidget *parent)
 
     QWidget *organizePage = new QWidget;
     QVBoxLayout *organizeLayout = new QVBoxLayout(organizePage);
-    organizeLayout->setContentsMargins(10, 10, 10, 10);
-    organizeLayout->setSpacing(8);
+    organizeLayout->setContentsMargins(28, 24, 28, 24);
+    organizeLayout->setSpacing(14);
 
     QLabel *organizeTitle = new QLabel("File Preview");
-    organizeTitle->setStyleSheet("font-size: 28px; font-weight: bold;");
+    organizeTitle->setStyleSheet(
+        "font-size: 28px;"
+        "font-weight: 700;"
+        "color: #F4F7FB;"
+        );
 
     QLabel *organizeInfo = new QLabel(
         "Review proposed file locations before organizing."
         );
-    organizeInfo->setStyleSheet("color: #AAB5C8;");
+    organizeInfo->setStyleSheet(
+        "color: #91A2BC;"
+        "font-size: 14px;"
+        );
 
     QHBoxLayout *filterLayout = new QHBoxLayout;
     filterLayout->setSpacing(8);
@@ -215,8 +237,17 @@ MainWindow::MainWindow(QWidget *parent)
     searchBox->setPlaceholderText("Search files by name...");
     searchBox->setMinimumHeight(38);
     searchBox->setStyleSheet(
-        "QLineEdit { background-color: #252E40; color: white;"
-        "padding: 8px; border: 1px solid #39445A; border-radius: 6px; }"
+        "QLineEdit {"
+        " background-color: #202B40;"
+        " color: #F4F7FB;"
+        " padding: 10px 14px;"
+        " border: 1px solid #34425B;"
+        " border-radius: 9px;"
+        " font-size: 14px;"
+        "}"
+        "QLineEdit:focus {"
+        " border: 1px solid #4D91FF;"
+        "}"
         );
 
     QComboBox *categoryFilter = new QComboBox;
@@ -227,10 +258,22 @@ MainWindow::MainWindow(QWidget *parent)
     categoryFilter->setMinimumWidth(155);
     categoryFilter->setMinimumHeight(38);
     categoryFilter->setStyleSheet(
-        "QComboBox { background-color: #252E40; color: white;"
-        "padding: 7px; border: 1px solid #39445A; border-radius: 6px; }"
-        "QComboBox QAbstractItemView { background-color: #252E40;"
-        "color: white; selection-background-color: #2878E8; }"
+        "QComboBox {"
+        " background-color: #202B40;"
+        " color: white;"
+        " padding: 9px;"
+        " border: 1px solid #34425B;"
+        " border-radius: 9px;"
+        " font-size: 13px;"
+        "}"
+        "QComboBox:hover {"
+        " border: 1px solid #4D91FF;"
+        "}"
+        "QComboBox QAbstractItemView {"
+        " background-color: #202B40;"
+        " color: white;"
+        " selection-background-color: #3478F6;"
+        "}"
         );
 
     QPushButton *refreshFilesBtn = new QPushButton("Refresh Files");
@@ -323,19 +366,55 @@ MainWindow::MainWindow(QWidget *parent)
     copyFilesBtn->setEnabled(false);
     moveFilesBtn->setEnabled(false);
 
+
     const QString actionButtonStyle =
-        "QPushButton { background-color: #2878E8; color: white;"
-        "font-weight: bold; border: none; border-radius: 6px; padding: 9px; }"
-        "QPushButton:hover { background-color: #3989F5; }"
-        "QPushButton:disabled { background-color: #465064; color: #AAB5C8; }";
+        "QPushButton {"
+        " background-color: #3478F6;"
+        " color: white;"
+        " font-size: 13px;"
+        " font-weight: 700;"
+        " border: none;"
+        " border-radius: 9px;"
+        " padding: 11px 16px;"
+        "}"
+        "QPushButton:hover {"
+        " background-color: #4A8CFF;"
+        "}"
+        "QPushButton:pressed {"
+        " background-color: #245FCB;"
+        "}"
+        "QPushButton:disabled {"
+        " background-color: #354258;"
+        " color: #8795AA;"
+        "}";
+
     browseDestinationBtn->setStyleSheet(actionButtonStyle);
     copyFilesBtn->setStyleSheet(actionButtonStyle);
+
     moveFilesBtn->setStyleSheet(
-        "QPushButton { background-color: #159D75; color: white;"
-        "font-weight: bold; border: none; border-radius: 6px; padding: 9px; }"
-        "QPushButton:hover { background-color: #18B889; }"
-        "QPushButton:disabled { background-color: #465064; color: #AAB5C8; }"
+        "QPushButton {"
+        " background-color: #159D75;"
+        " color: white;"
+        " font-size: 13px;"
+        " font-weight: 700;"
+        " border: none;"
+        " border-radius: 9px;"
+        " padding: 11px 16px;"
+        "}"
+        "QPushButton:hover {"
+        " background-color: #18B889;"
+        "}"
+        "QPushButton:pressed {"
+        " background-color: #117A5C;"
+        "}"
+        "QPushButton:disabled {"
+        " background-color: #354258;"
+        " color: #8795AA;"
+        "}"
         );
+    browseDestinationBtn->setMinimumHeight(42);
+    copyFilesBtn->setMinimumHeight(42);
+    moveFilesBtn->setMinimumHeight(42);
 
     organizeActionLayout->addWidget(destinationBox, 1);
     organizeActionLayout->addWidget(browseDestinationBtn);
@@ -381,20 +460,42 @@ MainWindow::MainWindow(QWidget *parent)
     previewTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
     previewTable->setWordWrap(false);
     previewTable->setShowGrid(true);
-    previewTable->verticalHeader()->setDefaultSectionSize(30);
+    previewTable->verticalHeader()->setDefaultSectionSize(36);
     previewTable->verticalHeader()->setFixedWidth(38);
 
+
     previewTable->setStyleSheet(
-        "QTableWidget { background-color: #252E40; color: white;"
-        "gridline-color: #39445A; border: none;"
-        "alternate-background-color: #202A3B; }"
-        "QTableWidget::item { padding: 4px; }"
-        "QTableWidget::item:selected { background-color: #0878D1;"
-        "color: white; }"
-        "QHeaderView::section { background-color: #2878E8;"
-        "color: white; padding: 8px; font-weight: bold;"
-        "border: 1px solid #1D65C5; }"
+        "QTableWidget {"
+        " background-color: #1B2537;"
+        " color: #E6EDF7;"
+        " gridline-color: #303D52;"
+        " border: 1px solid #303D52;"
+        " border-radius: 10px;"
+        " alternate-background-color: #202C40;"
+        " selection-background-color: #315F9F;"
+        " selection-color: white;"
+        "}"
+        "QTableWidget::item {"
+        " padding: 7px;"
+        " border-bottom: 1px solid #303D52;"
+        "}"
+        "QTableWidget::item:hover {"
+        " background-color: #293A55;"
+        "}"
+        "QHeaderView::section {"
+        " background-color: #263650;"
+        " color: #8FC0FF;"
+        " padding: 11px 7px;"
+        " font-weight: 700;"
+        " border: none;"
+        " border-bottom: 2px solid #3478F6;"
+        "}"
+        "QTableCornerButton::section {"
+        " background-color: #263650;"
+        " border: none;"
+        "}"
         );
+
 
     QLabel *previewStatus = new QLabel(
         "Scan a folder first to see the preview."
@@ -418,25 +519,52 @@ MainWindow::MainWindow(QWidget *parent)
     historyLayout->setContentsMargins(28, 24, 28, 24);
 
     QLabel *historyTitle = new QLabel("Operation History");
-    historyTitle->setStyleSheet("font-size: 28px; font-weight: bold;");
+    historyTitle->setStyleSheet(
+        "font-size: 28px;"
+        "font-weight: 700;"
+        "color: #F4F7FB;"
+        );
 
     QPushButton *undoLastBtn = new QPushButton("Undo Last Operation");
     undoLastBtn->setMinimumHeight(42);
     undoLastBtn->setEnabled(false);
     undoLastBtn->setStyleSheet(
-        "QPushButton { background-color: #C58B20; color: white;"
-        "font-size: 15px; font-weight: bold; border: none;"
-        "border-radius: 7px; padding: 9px 16px; }"
-        "QPushButton:hover { background-color: #D99B2A; }"
-        "QPushButton:disabled { background-color: #465064; color: #AAB5C8; }"
+        "QPushButton {"
+        " background-color: #D69E36;"
+        " color: #151923;"
+        " font-size: 14px;"
+        " font-weight: 700;"
+        " border: none;"
+        " border-radius: 9px;"
+        " padding: 12px 18px;"
+        "}"
+        "QPushButton:hover {"
+        " background-color: #EAB64F;"
+        "}"
+        "QPushButton:pressed {"
+        " background-color: #B98220;"
+        "}"
+        "QPushButton:disabled {"
+        " background-color: #354258;"
+        " color: #8795AA;"
+        "}"
         );
 
     QLabel *historyInfo = new QLabel(
         "Your previous file operations will appear here."
         );
-    historyInfo->setStyleSheet("color: #AAB5C8; font-size: 14px;");
+    historyInfo->setStyleSheet(
+        "background-color: #202B40;"
+        "color: #D5DFEF;"
+        "font-size: 13px;"
+        "padding: 18px;"
+        "border: 1px solid #34425B;"
+        "border-radius: 10px;"
+        );
     historyInfo->setWordWrap(true);
     historyInfo->setText("No file operations yet.");
+    historyInfo->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+    historyInfo->setMinimumHeight(300);
 
     QString databaseError;
     const bool databaseReady = Database::initialize(&databaseError);
@@ -500,12 +628,28 @@ MainWindow::MainWindow(QWidget *parent)
     settingsLayout->setContentsMargins(28, 24, 28, 24);
 
     QLabel *settingsTitle = new QLabel("Settings");
-    settingsTitle->setStyleSheet("font-size: 28px; font-weight: bold;");
+    settingsTitle->setStyleSheet(
+        "font-size: 28px;"
+        "font-weight: 700;"
+        "color: #F4F7FB;"
+        );
 
     QLabel *settingsInfo = new QLabel(
-        "SafeSort application settings will appear here."
+        "SafeSort Settings\n\n"
+        "Application: SafeSort\n"
+        "Version: 1.0\n"
+        "Interface: Modern Dark Theme\n"
+        "File scanning: Background processing\n"
+        "Duplicate detection: SHA-256"
         );
-    settingsInfo->setStyleSheet("color: #AAB5C8;");
+    settingsInfo->setStyleSheet(
+        "background-color: #202B40;"
+        "color: #C3D1E3;"
+        "font-size: 14px;"
+        "padding: 20px;"
+        "border: 1px solid #34425B;"
+        "border-radius: 10px;"
+        );
 
     settingsLayout->addWidget(settingsTitle);
     settingsLayout->addWidget(settingsInfo);
@@ -668,7 +812,6 @@ MainWindow::MainWindow(QWidget *parent)
                      copyFilesBtn, moveFilesBtn, showCompletionDialog](const QVariantMap &result) {
                         progress->close();
                         progress->deleteLater();
-                        worker->deleteLater();
                         refreshFilesBtn->setEnabled(true);
 
                         if (result.value("cancelled").toBool()) {
@@ -879,6 +1022,8 @@ MainWindow::MainWindow(QWidget *parent)
             int successCount = 0;
             int failedCount = 0;
             QStringList historyLines;
+            QStringList errorMessages;
+            QStringList successMessages;
             lastOperation->clear();
             const QString batchId = QUuid::createUuid().toString(QUuid::WithoutBraces);
 
@@ -903,6 +1048,8 @@ MainWindow::MainWindow(QWidget *parent)
 
                 if (!sourceInfo.exists() || !sourceInfo.isFile()) {
                     ++failedCount;
+                    errorMessages.append(
+                        QString("File not found: %1").arg(sourcePath));
                     continue;
                 }
 
@@ -916,6 +1063,9 @@ MainWindow::MainWindow(QWidget *parent)
 
                 if (!QDir().mkpath(targetFolder)) {
                     ++failedCount;
+                    errorMessages.append(
+                        QString("Cannot create destination folder: %1")
+                            .arg(targetFolder));
                     continue;
                 }
 
@@ -950,6 +1100,8 @@ MainWindow::MainWindow(QWidget *parent)
 
                 if (success) {
                     ++successCount;
+                    successMessages.append(
+                        QString("%1 -> %2").arg(fileName, destinationPath));
                     historyLines.append(
                         QString("%1: %2 -> %3")
                             .arg(moveFiles ? "Moved" : "Copied")
@@ -979,6 +1131,10 @@ MainWindow::MainWindow(QWidget *parent)
                         check->setCheckState(Qt::Unchecked);
                 } else {
                     ++failedCount;
+                    errorMessages.append(
+                        QString("%1 failed: %2")
+                            .arg(fileName)
+                            .arg(sourcePath));
                 }
             }
 
@@ -1005,14 +1161,27 @@ MainWindow::MainWindow(QWidget *parent)
             updateTransferButtons();
             undoLastBtn->setEnabled(!lastOperation->isEmpty());
 
-            QMessageBox::information(
-                this,
-                "Transfer Completed",
+            QString resultMessage =
                 QString("%1: %2 file(s)\nFailed: %3\n\n"
                         "Open History to review successful operations.")
                     .arg(moveFiles ? "Moved" : "Copied")
                     .arg(successCount)
-                    .arg(failedCount));
+                    .arg(failedCount);
+
+            if (!successMessages.isEmpty()) {
+                resultMessage += "\n\nSuccessful Files:\n";
+                resultMessage += successMessages.join("\n");
+            }
+
+            if (!errorMessages.isEmpty()) {
+                resultMessage += "\n\nFailed Files / Error Details:\n";
+                resultMessage += errorMessages.join("\n");
+            }
+
+            QMessageBox::information(
+                this,
+                "Transfer Completed",
+                resultMessage);
         };
 
     connect(copyFilesBtn, &QPushButton::clicked, this,
