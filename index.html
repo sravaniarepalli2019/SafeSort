@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeSort - Windows File Organizer</title>
+  <meta name="description" content="SafeSort is a Windows file organizer built with C++ and Qt. Scan files, detect duplicates, preview and organize files safely.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+    header {
+      padding: 22px 8%;
+      background: #172337;
+      font-size: 24px;
+      font-weight: bold;
+      color: #6ee7b7;
+    }
+    main {
+      max-width: 900px;
+      margin: 75px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { font-size: 48px; margin-bottom: 12px; }
+    .intro { color: #cbd5e1; font-size: 19px; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin: 45px 0;
+      text-align: left;
+    }
+    .feature {
+      background: #1e293b;
+      padding: 22px;
+      border-radius: 12px;
+    }
+    .download {
+      display: inline-block;
+      background: #34d399;
+      color: #102018;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    footer { text-align: center; color: #94a3b8; padding: 30px; }
+  </style>
+</head>
+<body>
+  <header>🗂️ SafeSort</header>
+
+  <main>
+    <h1>Organize Your Files. Simply.</h1>
+    <p class="intro">
+      SafeSort is a Windows desktop file organizer built with C++ and Qt.
+      Find duplicate files, preview your files and organize them safely.
+    </p>
+
+    <section class="features">
+      <div class="feature">
+        <h3>🔍 Scan Files</h3>
+        <p>Scan folders and view your files in one place.</p>
+      </div>
+      <div class="feature">
+        <h3>♻️ Detect Duplicates</h3>
+        <p>Identify duplicate files using SHA-256 hashing.</p>
+      </div>
+      <div class="feature">
+        <h3>📁 Organize Files</h3>
+        <p>Preview, copy or move selected files into folders.</p>
+      </div>
+      <div class="feature">
+        <h3>↩️ Undo Operations</h3>
+        <p>Review previous operations and undo supported moves.</p>
+      </div>
+    </section>
+
+    <a class="download"
+       href="https://github.com/sravaniarepalli2019/SafeSort/releases/tag/v1.0.0">
+       Download SafeSort v1.0.0
+    </a>
+  </main>
+
+  <footer>© 2026 SafeSort | Built with C++ and Qt</footer>
+</body>
+</html>
